@@ -10,12 +10,17 @@ function render(){cancelAnimationFrame(raf);io&&io.disconnect();document.documen
 function renderHome(){
  const w=["DESIGN","SIMULATE","BUILD","LAUNCH","ITERATE"].map(x=>`<span>${x}</span><b>•</b>`).join("");
  mount(`<section class="hero"><div><h1 class="hd">LOUIS<br>ROMAÑA</h1><p>${t(UI.hi)}</p><p>${t(UI.intro)}</p><div class="chips"><span class="chip hot">${t(UI.status)}</span><span class="chip">MATLAB</span><span class="chip">Simulink</span><span class="chip">SolidWorks</span><span class="chip">Python</span><span class="chip">C++</span></div></div><div class="portrait"><img src="${PHOTO}" alt="Louis Romaña"></div></section><div class="marq"><div>${w+w+w+w}</div></div>`+
- PROJECTS.map(P=>{const c=P.c;return `<section class="era" id="${P.id}" style="--bg2:${c.bg};--fg2:${c.fg};--st:${c.st};--cd:${c.cd};--ac:${c.ac};--acfg:${c.acfg}"><div class="in"><h2 class="hd">${P.title}</h2><div class="when">${P.when}</div>
+ PROJECTS.map(P=>{const c=P.c;return `<section class="era" id="${P.id}" style="--bg2:${c.bg};--fg2:${c.fg};--st:${c.st};--cd:${c.cd};--ac:${c.ac};--acfg:${c.acfg}"><div class="in${P.stickers.length?" gut":""}"><h2 class="hd">${P.title}</h2><div class="when">${P.when}</div>
  <div class="grid"><div class="stage" data-id="${P.id}"></div><div class="card"><h4>${t(UI.about)}</h4><p>${t(P.about)}</p><h4>${t(UI.skills)}</h4><div class="chips">${P.skills.map(s=>`<span class="chip">${s}</span>`).join("")}</div><h4>${t(UI.why)}</h4><p>${t(P.why)}</p></div></div>
- ${P.stickers.length?`<div class="sbar">${P.stickers.map((s,i)=>`<${s.href?`a href="${s.href}" target="_blank" rel="noopener"`:s.vid?`button data-v="${P.id}:${i}"`:`button data-f="${P.id}:${i}"`} class="stick" style="rotate:${Math.round(Math.random()*18-9)}deg"><span class="ico">${s.i}</span><b>${t(s.t)}</b><small>${t(s.s)}</small></${s.href?"a":"button"}>`).join("")}<span style="position:absolute;right:0;bottom:0;font-size:13px;opacity:.6">${t(UI.hint)}</span></div>`:""}</div></section>`}).join(""));
+ ${P.stickers.map((s,i)=>`<${s.href?`a href="${s.href}" target="_blank" rel="noopener"`:s.vid?`button data-v="${P.id}:${i}"`:`button data-f="${P.id}:${i}"`} class="stick" data-rx="${Math.random().toFixed(2)}" data-ry="${Math.random().toFixed(2)}" style="rotate:${Math.round(Math.random()*14-7)}deg"><span class="ico">${s.i}</span><span class="tx"><b>${t(s.t)}</b><small>${t(s.s)}</small></span></${s.href?"a":"button"}>`).join("")}</div></section>`}).join(""));
  document.querySelectorAll(".stage").forEach(initStage);
- document.querySelectorAll(".sbar").forEach(b=>{const s=[...b.querySelectorAll(".stick")],W=b.clientWidth,n=s.length,sl=Math.max(0,W-176)/n;
-  s.sort(()=>Math.random()-.5).forEach((e,i)=>{e.style.left=Math.round(Math.min(W-176,i*sl+Math.random()*sl*.9))+"px";e.style.top=Math.round(Math.random()*(b.clientHeight-130))+"px";drag(e)})});
+ document.querySelectorAll(".era").forEach(era=>{const inn=era.querySelector(".in"),grid=era.querySelector(".grid"),st=[...inn.querySelectorAll(":scope>.stick")];if(!st.length)return;
+  st.forEach(drag);
+  const place=()=>{const ib=inn.getBoundingClientRect(),wide=innerWidth>=1100,stg=era.querySelector(".stage"),cd=era.querySelector(".card"),grp=[[stg,"L"],[wide?cd:stg,"R"]],per=[[],[]];st.forEach((s,i)=>per[i%2].push(s));
+   grp.forEach(([bx,side],gi)=>{const r=bx.getBoundingClientRect(),L=per[gi],n=L.length;L.forEach((s,k)=>{if(s.dataset.m)return;const w=s.offsetWidth,h=s.offsetHeight,ov=wide?18:w/2,slot=r.height/n;
+    s.style.left=Math.round(side==="L"?r.left-ib.left-(w-ov):r.right-ib.left-ov)+"px";
+    s.style.top=Math.round(r.top-ib.top+(k+.5)*slot-h/2+((+s.dataset.ry)-.5)*Math.min(30,slot*.3))+"px"})})};
+  place();if(window.ResizeObserver){const ro=new ResizeObserver(place);ro.observe(grid);st.forEach(s=>ro.observe(s))}addEventListener("resize",place)});
  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{const[id,i]=b.dataset.f.split(":"),s=PROJECTS.find(p=>p.id===id).stickers[i];
   $("#modal .box").innerHTML=`<h3 class="hd" style="font-size:30px;margin:0">${t(s.t)}</h3><div style="margin:14px 0">${s.folder.map(f=>`<div class="dl"><span>${t([f[0],f[1]])} <small style="opacity:.6">${f[2]}</small></span>${f[3]?`<button data-k="${f[3]}">${t(UI.dl)}</button>`:`<small>${t(UI.soon)}</small>`}</div>`).join("")}</div><button id="cl">${t(UI.close)}</button>`;$("#modal .box").style.width="";document.querySelectorAll("[data-k]").forEach(x=>x.onclick=()=>dl(x.dataset.k,x));$("#modal").classList.add("open");$("#cl").onclick=()=>$("#modal").classList.remove("open")});
  document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const[id,i]=b.dataset.v.split(":"),s=PROJECTS.find(p=>p.id===id).stickers[i],bx=$("#modal .box"),u="https://www.youtube.com/watch?v="+s.vid;bx.style.width="min(900px,100%)";
@@ -26,7 +31,7 @@ function renderHome(){
 function drag(s){let sx,sy,ox,oy,id=null,mv=false;
  s.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY;ox=s.offsetLeft;oy=s.offsetTop;id=e.pointerId;mv=false});
  s.addEventListener("pointermove",e=>{if(id!==e.pointerId)return;const dx=e.clientX-sx,dy=e.clientY-sy;
-  if(!mv&&Math.abs(dx)+Math.abs(dy)>6){mv=true;s.setPointerCapture(id);s.classList.add("drag")}
+  if(!mv&&Math.abs(dx)+Math.abs(dy)>6){mv=true;s.dataset.m=1;s.setPointerCapture(id);s.classList.add("drag")}
   if(mv){s.style.left=ox+dx+"px";s.style.top=oy+dy+"px"}});
  const end=()=>{id=null;s.classList.remove("drag")};s.addEventListener("pointerup",end);s.addEventListener("pointercancel",end);
  s.addEventListener("click",e=>{if(mv){e.preventDefault();e.stopImmediatePropagation();mv=false;return}
