@@ -1,5 +1,5 @@
 # Portfolio — Louis Romaña
-Bonjour
+
 Site statique FR/EN : accueil avec les projets, puis CV interactif (`#cv`).
 GitHub le **vérifie et le publie automatiquement** à chaque modification (GitHub Actions + GitHub Pages). Il n'y a pas de dossier `assets`.
 

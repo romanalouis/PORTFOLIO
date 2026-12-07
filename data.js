@@ -17,7 +17,7 @@ const UI={nav:[["","Projects","Projets"],["cv","Interactive CV","CV interactif"]
  langs:["French: native","Français : natif"]};
 const TV=[["Modeling","Modélisation","MATLAB · Simulink"],["Design","Conception","SolidWorks · 3DEXPERIENCE · 3D printing"],["Code","Code","Python · C++"],["Work","Travail","Google Workspace"]];
 const PROJECTS=[
-{id:"lspace",when:"LSPACE MEDIA",c:{bg:"#1e1e1e",fg:"#fff",st:"#000",cd:"#2b2b2b",ac:"#fff",acfg:"#111"},stage:"video",src:"https://www.youtube.com/embed/videoseries?list=UULFuK8wKbVwZIHnEGRAAhhZVg",yt:"https://www.youtube.com/@LSPACE_MEDIA/videos",vt:["Watch the latest LSPACE video","Regarder la dernière vidéo LSPACE"],
+{id:"lspace",when:"YouTube · Web",c:{bg:"#1e1e1e",fg:"#fff",st:"#000",cd:"#2b2b2b",ac:"#fff",acfg:"#111"},stage:"video",src:"https://www.youtube.com/embed/videoseries?list=UULFuK8wKbVwZIHnEGRAAhhZVg",yt:"https://www.youtube.com/@LSPACE_MEDIA/videos",vt:["Watch the latest LSPACE video","Regarder la dernière vidéo LSPACE"],
  title:"LSPACE MEDIA",
  about:["A space-news media I founded: educational scientific content written, edited and published on two YouTube channels, with guidance from an English professor at Nottingham Trent University.","Un média d’actualité spatiale que j’ai fondé : contenus scientifiques pédagogiques écrits, montés et publiés sur deux chaînes YouTube, avec l’appui d’un professeur d’anglais de Nottingham Trent University."],
  skills:["Scientific writing","Video editing","Web","Community"],
