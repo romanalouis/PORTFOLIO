@@ -47,8 +47,8 @@ const PROJECTS=[
  about:["I took part in the Groupe ISAE Debate Weekend 2026, a debating event between schools, and was awarded a certificate for excellence in debating. The certificate carries the logos of Groupe ISAE, GIFAS and ESTACA.","J’ai participé au Groupe ISAE Debate Weekend 2026, un week-end de débats entre écoles, et j’ai reçu un certificat d’excellence en débat. Le certificat porte les logos du Groupe ISAE, du GIFAS et d’ESTACA."],
  skills:["Argumentation","Public speaking","Critical thinking","Listening"],
  why:["Engineers have to defend technical choices and weigh opposing arguments. Debating trains exactly that, under time pressure.","Un ingénieur doit défendre ses choix techniques et peser des arguments opposés. Le débat entraîne exactement cela, sous la contrainte du temps."],
- pics:[[MEDIA.k5,["Debating certificate","Certificat de débat"]],[MEDIA.k6,["The debate in session","Le débat en séance"]]],
- stickers:[{i:"★",t:["Certificate & photo","Certificat et photo"],s:["Open the folder","Ouvrir le dossier"],folder:[["Debating certificate","Certificat de débat","JPG","cert"],["Event photo","Photo de l’événement","JPG","evt"]]}]}
+ pics:[[MEDIA.k5,["Debating certificate","Certificat de débat"]],[MEDIA.k6,["The debate in session","Le débat en séance"]],[MEDIA.dbg,["Debate Weekend 2026","Debate Weekend 2026"]]],
+ stickers:[{i:"★",t:["Certificate & photo","Certificat et photo"],s:["Open the folder","Ouvrir le dossier"],folder:[["Debating certificate","Certificat de débat","JPG","cert"],["Event photo","Photo de l’événement","JPG","evt"],["Photo 2","Photo 2","JPG","grp"]]}]}
 ];
 const CV=[
  {y:"2020 – 2022",p:"Colomiers",ll:[1.34,43.61],h:["Cambridge IGCSEs","IGCSE Cambridge"],d:["International secondary qualifications through the Cambridge system: the start of my English-language path.","Diplômes internationaux du système Cambridge : le début de mon parcours en anglais."],tg:["English","International"]},
